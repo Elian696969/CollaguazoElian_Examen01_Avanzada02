@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/collaguazoelian/devices")
+@RequestMapping("/api/eliancollaguazo/devices")
 public class DeviceController {
 
     private final DeviceService deviceService;

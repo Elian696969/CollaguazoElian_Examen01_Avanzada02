@@ -26,6 +26,9 @@ public class DeviceServiceImpl implements DeviceService {
 
     @Override
     public DeviceResponse create(DeviceRequestData request) {
+        if (request.getStock() != null && request.getStock() < 0) {
+            throw new IllegalArgumentException("El stock no puede ser negativo");
+        }
         if (repo.existsBySerial(request.getSerial())) {
             throw new ConflictException("El serial ya esta registrado");
         }
@@ -65,6 +68,9 @@ public class DeviceServiceImpl implements DeviceService {
         }
 
         if (updateData.getStock() != null) {
+            if (updateData.getStock() < 0) {
+                throw new IllegalArgumentException("El stock no puede ser negativo");
+            }
             device.setStock(updateData.getStock());
         }
 
